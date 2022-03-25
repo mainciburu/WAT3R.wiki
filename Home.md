@@ -1,4 +1,4 @@
-1. Description of options
+1. Description of [options](https://github.com/mainciburu/WAT3R/wiki/Options)
 2. Description of output tables
 3. Description of output plots
 4. Vignette
