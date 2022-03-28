@@ -13,3 +13,17 @@ The second page shows the distribution of average qscore per read. In both cases
 
 <img width="835" alt="clusters" src="https://user-images.githubusercontent.com/62877948/160389964-fb54af7a-3b6a-4132-ad2f-901eaf49871b.png">
 
+
+## Downstream plots
+
+After running `downstream`, two alternative scenarios can occur. 
+If the user did not provide a .txt file with cell barcode annotations, only two plots will be generated.
+
+- *db_histograms.pdf* shows a histogram with the distribution of read counts (>=3) per consensus sequence, and a histogram of the error rate per consensus sequence.
+
+[db_histograms.pdf](https://github.com/mainciburu/WAT3R/files/8364284/db_histograms.pdf)
+
+- *ReadPercentage_FilteringSteps.pdf* shows the percentage of reads remaining after each filtering step.
+
+[ReadPercentage_FilteringSteps.pdf](https://github.com/mainciburu/WAT3R/files/8364287/ReadPercentage_FilteringSteps.pdf)
+
