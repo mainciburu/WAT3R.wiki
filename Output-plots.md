@@ -25,5 +25,5 @@ If the user did not provide a .txt file with cell barcode annotations, only two 
 
 - *ReadPercentage_FilteringSteps.pdf* shows the percentage of reads remaining after each filtering step.
 
-![read_percentage](https://user-images.githubusercontent.com/62877948/160435965-0029ae1e-1786-4977-a7b3-7bf86e7190a6.png)
+![read_percentage](https://user-images.githubusercontent.com/62877948/160436184-6aaf6a30-2f22-4589-b982-4c6b90a94bbb.png)
 
