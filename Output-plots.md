@@ -17,7 +17,7 @@ The second page shows the distribution of average qscore per read. In both cases
 ## Downstream plots
 
 After running `downstream`, two alternative scenarios can occur. 
-If the user did not provide a .txt file with cell barcode annotations, only two plots will be generated.
+If the user does not provide a .txt file with cell barcode annotations, only two plots are generated.
 
 - *db_histograms.pdf* shows a histogram with the distribution of read counts (>=3) per consensus sequence, and a histogram of the error rate per consensus sequence.
 
@@ -26,4 +26,18 @@ If the user did not provide a .txt file with cell barcode annotations, only two 
 - *ReadPercentage_FilteringSteps.pdf* shows the percentage of reads remaining after each filtering step.
 
 ![read_percentage](https://user-images.githubusercontent.com/62877948/160436184-6aaf6a30-2f22-4589-b982-4c6b90a94bbb.png)
+
+On the other hand, if the users provides the list of cell annotations, `downstream` outputs several additional plots.
+
+- *CDR3_UMIcount_distribution.pdf*  shows a histogram of the number of unique UMI (UMI counts) assigned to TRA and TRB CDR3 sequences. Frequencies are independently counted for barcodes overlapping or not with the scRNAseq dataset.
+
+<img width="857" alt="CDR3_umicounts" src="https://user-images.githubusercontent.com/62877948/160438480-804f5ad9-b286-4186-853c-9b1eb5b99a83.png">
+
+- *scRNAseq_TCRrecovery_proportions.pdf* is a set of barplots depictiong the proportion of each cell annotation for which TRA and/or TRB genes were detected.
+
+<img width="570" alt="tcr_recovery" src="https://user-images.githubusercontent.com/62877948/160439326-8ed1f1c1-6512-4484-90d9-92c7bd9d8bfe.png">
+
+- *valid_reads.pdf* shows the total number of reads that are assigned to TRA and TRB genes and selected for the final results, separated by cell annotation.
+
+<img width="834" alt="valid_reads" src="https://user-images.githubusercontent.com/62877948/160440161-658ecd5c-7609-4447-9df7-691def129e21.png">
 
