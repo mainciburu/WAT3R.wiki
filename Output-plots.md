@@ -21,9 +21,9 @@ If the user did not provide a .txt file with cell barcode annotations, only two 
 
 - *db_histograms.pdf* shows a histogram with the distribution of read counts (>=3) per consensus sequence, and a histogram of the error rate per consensus sequence.
 
-[db_histograms.pdf](https://github.com/mainciburu/WAT3R/files/8364284/db_histograms.pdf)
+<img width="960" alt="db_histograms" src="https://user-images.githubusercontent.com/62877948/160435930-5e28f985-32df-4fce-9ac1-1abb519d78d3.png">
 
 - *ReadPercentage_FilteringSteps.pdf* shows the percentage of reads remaining after each filtering step.
 
-[ReadPercentage_FilteringSteps.pdf](https://github.com/mainciburu/WAT3R/files/8364287/ReadPercentage_FilteringSteps.pdf)
+![read_percentage](https://user-images.githubusercontent.com/62877948/160435965-0029ae1e-1786-4977-a7b3-7bf86e7190a6.png)
 
