@@ -47,15 +47,18 @@ On the other hand, if the users provides the list of cell annotations, `downstre
 
 - *trb_top_clones.pdf* represents the size and cell composition of the 50 biggest clones, using the TRB CDR3 sequences. Size is measured as total cell number.
 
-<img width="899" alt="trb_top_clones" src="https://user-images.githubusercontent.com/62877948/160573228-301b1455-d30e-4b15-b4f8-7678a2858835.png">
+![trb_top_clones](https://user-images.githubusercontent.com/62877948/160620900-40af6a85-9730-4025-8f4f-742a1074e622.png)
+
 
 - *trb_top_clones_norm.pdf* shows the size and cell composition of the 50 biggest clones, using the TRB CDR3 sequences. Size is measured as normalized cell number.
 
-<img width="865" alt="trb_top_clones_norm" src="https://user-images.githubusercontent.com/62877948/160573313-ef25b431-8fd6-4e96-893f-c5019f1c575a.png">
+![trb_top_clones_norm](https://user-images.githubusercontent.com/62877948/160620862-cd24da58-aa7e-4e3f-99db-0d1350c59664.png)
+
 
 - *TRB_clone_size_celltype.pdf* is a scatter plot repressenting the size of the clone to which each of the annotated cells belongs, separated by annotation.
 
-<img width="734" alt="trb_clone_size" src="https://user-images.githubusercontent.com/62877948/160573467-629f7a20-5573-4a07-b8ab-135fc036e80a.png">
+![trb_clones_size](https://user-images.githubusercontent.com/62877948/160620828-ff69b0d5-d773-41dc-9797-3cff63f2de03.png)
+
 
 - *TRB_distance_heatmap.pdf* shows a heatmap with the Hamming distance between the TRB CDR3 sequences from the 50 biggest clones.
 
