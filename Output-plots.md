@@ -41,6 +41,16 @@ On the other hand, if the users provides the list of cell annotations, `downstre
 
 <img width="834" alt="valid_reads" src="https://user-images.githubusercontent.com/62877948/160440161-658ecd5c-7609-4447-9df7-691def129e21.png">
 
+- *CDR3_clones_heatmap.pdf* is a heatmap depicting the number of cells matching specific pairs of TRA and TRB CDR3 sequences.
+
+![clones_heatmap](https://user-images.githubusercontent.com/62877948/160622606-5e06e3d7-2cb0-4325-9b66-6beda9fa1b7b.png)
+
+
+- *TRB_TRA_correspondence.pdf* shows individual cell correspondence between TRA and TRB CDR3 sequences, together with cell annotation.
+
+![tra_trb_correspondance](https://user-images.githubusercontent.com/62877948/160622324-3dff1b98-cb5f-4a02-864a-6d03efabbcc1.png)
+
+
 - *TRA_TRB_clone_size.pdf* is a set of plots showing the ranking of clone sizes for both TRA and TRB, expressed in total cell number and normalized cell number (i.e. % of the total cell number with TRA or TRB that belong to a clone).
 
 <img width="813" alt="tra_trb_clone_size" src="https://user-images.githubusercontent.com/62877948/160572923-d416ea1f-9553-44ff-8cca-e4623b7f45e5.png">
