@@ -38,5 +38,37 @@ The `--mount` argument will mount a local folder of your choice (substitute `<so
 
 ## Preparing data
 
-## Running WAT3R
+The required input files for WAT3R are two fastq files. One must contain the TCR sequences, and the other the paired cell barcodes and UMI. 
 
+When demultiplexing your raw data, make sure you get two separate fastq files. As an example, data from TREK-seq is sequenced on an Illumina MiSeq set to 28 bp for Read 1 (cell barcode + UMI) and 150 bp for Index 1 (TCR). To demultiplex runs, we use 
+
+```
+bcl2fastq --output-dir /path/to/mydir/ \
+		  --use-bases-mask Y28,I150 \
+		  --barcode-mismatches 0,0 \
+		  --create-fastq-for-index-reads
+```
+
+We also use a SampleSheet with 150xN as the index sequence, so that useful reads end up in the *Undetermined.fastq.gz* files. 
+
+Here we show an example of the kind of files that we create and use as input for WAT3R
+
+*Undetermined_S0_L001_R1_001.fastq.gz* contains cell barcodes and UMIs
+
+```
+@M00336:864:000000000-JMPYG:1:1101:9057:1000 1:N:0:NTGCTCTTACAGTTACTGTGGTTCCGGCTCCAAAGCTGAGCTTGTAGTCCCCATCTCTCACAGCACAGAGGTAAGAGGCAGAGTCTTTCATCTGGAGCTCCTTCAAAAGGAGGTAACTGTACCNNNNNGACCGACTAAGGAATGAANNNN
+NTACTATGTACGTTCAAACATGTTAAAC
++
+#8BCCFGGGGGGGGGGGGGGGGGGGGGG
+```
+
+*Undetermined_S0_L001_I1_001.fastq.gz* contains TCR sequences
+
+```
+@M00336:864:000000000-JMPYG:1:1101:9057:1000 1:N:0:NTGCTCTTACAGTTACTGTGGTTCCGGCTCCAAAGCTGAGCTTGTAGTCCCCATCTCTCACAGCACAGAGGTAAGAGGCAGAGTCTTTCATCTGGAGCTCCTTCAAAAGGAGGTAACTGTACCNNNNNGACCGACTAAGGAATGAANNNN
+NTGCTCTTACAGTTACTGTGGTTCCGGCTCCAAAGCTGAGCTTGTAGTCCCCATCTCTCACAGCACAGAGGTAAGAGGCAGAGTCTTTCATCTGGAGCTCCTTCAAAAGGAGGTAACTGTACCNNNNNGACCGACTAAGGAATGAANNNN
++
+#88ABFFGGFGFGGEFGGGFFGGGGFGGGGGGGGGGGFGFGGGGGGGGGGGGGGGGGGGGGGGGGGGFGGGGGGFFGGGFFFGGGGGGGGGGGGGG?FGGGGGGGGCFGGEGGGGGGGGGGGG#####99@DFGGGGF88EFFFGF####
+```
+
+## Running WAT3R
