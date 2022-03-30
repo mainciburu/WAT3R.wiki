@@ -4,7 +4,8 @@ WAT3R is a pipeline for the analysis of single cell data enriched for the variab
 
 ## Installation
 
-Installation is done via Docker. Thus, WAT3R runs in a closed docker container, which ensures reproducibility and also includes every requirement for the pipeline to function.
+Installation is done via Docker. Thus, WAT3R runs in a closed docker container, which ensures reproducibility and includes every requirement for the pipeline to function and some test data.
+
 First, build a local docker image for WAT3R. This can be done in two ways. 
 
 #### A) Pull the image from docker hub
@@ -38,7 +39,9 @@ The `--mount` argument will mount a local folder of your choice (substitute `<so
 
 ## Preparing data
 
-The required input files for WAT3R are two fastq files. One must contain the TCR sequences, and the other the paired cell barcodes and UMI. 
+#### Required data
+
+The required input files for WAT3R are two compressed fastq files. One must contain the TCR sequences, and the other the paired cell barcodes and UMI. 
 
 When demultiplexing your raw data, make sure you get two separate fastq files. As an example, data from TREK-seq is sequenced on an Illumina MiSeq set to 28 bp for Read 1 (cell barcode + UMI) and 150 bp for Index 1 (TCR). To demultiplex runs, we use 
 
@@ -71,4 +74,57 @@ NTGCTCTTACAGTTACTGTGGTTCCGGCTCCAAAGCTGAGCTTGTAGTCCCCATCTCTCACAGCACAGAGGTAAGAGGCA
 #88ABFFGGFGFGGEFGGGFFGGGGFGGGGGGGGGGGFGFGGGGGGGGGGGGGGGGGGGGGGGGGGGFGGGGGGFFGGGFFFGGGGGGGGGGGGGG?FGGGGGGGGCFGGEGGGGGGGGGGGG#####99@DFGGGGF88EFFFGF####
 ```
 
+#### Optional data
+
+In addition to the fastq files, there are extra files that the user can optionally provide for specific steps of the pipeline. 
+
+A **list of barcodes** different to the one included in the docker container and used by default (10x 3' v3 list), can be added. The file must be formated as .txt.gz, each row must be a barcode and it must not have row nor column names. 
+
+An example of the correct formatting is as follows:
+
+```
+AAACCCAAGAAACACT
+AAACCCAAGAAACCAT
+AAACCCAAGAAACCCA
+AAACCCAAGAAACCCG
+AAACCCAAGAAACCTG
+AAACCCAAGAAACGAA
+AAACCCAAGAAACGTC
+AAACCCAAGAAACTAC
+AAACCCAAGAAACTCA
+AAACCCAAGAAACTGC
+```
+
+A **list of barcodes and annotations** comming from a paired single cell experiment can be provided too. It should be a .txt file, where the first column corresponds to barcodes, and the second one to annotations. 
+
+See the following lines for an example of the correct formatting:
+
+```
+CCGGTGATCCGTCACT B
+CAGAGCCGTCTACACA Monocytes
+GAGCTGCAGACGATAT Monocytes
+TTTAGTCCACTCAAGT NK
+CCGCAAGTCTGAGGTT Monocytes
+```
+
+
 ## Running WAT3R
+
+The pipeline is divided in two commands, `wat3r` and `downstream`. The first one performs the biggest part of the analysis, while the second polishes the results to generate the final version and overlaps them with optional paired single cell RNA data.
+
+The only requirements to run `wat3r`, as described above, are the two compressed fastq files. 
+
+```
+wat3r -b /usr/local/testdata/BCseq_test.fastq.gz \
+      -t /usr/local/testdata/TCRseq_test.fastq.gz \
+      -d /workdir \
+```
+
+```
+downstream -u /workdir/wat3r/sample_igblast_db-pass.tsv \
+		   -c /workdir/wat3r/QC/BC_UMI_cluster_metrics.txt \
+		   -f /workdir/wat3r/wat3rMetrics.txt \
+		   -s /workdir/wat3r/stats.log \
+		   -n PB01 \
+		   -a /usr/local/testdata/PB01_clusters.txt
+```
