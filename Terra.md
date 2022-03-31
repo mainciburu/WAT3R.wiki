@@ -1,1 +1,1 @@
-test2
+Terra provides access to Google Cloud computing resources through a simple web-based user interface for non-coding biologists.
