@@ -1,6 +1,6 @@
 <img align="right" src="https://github.com/mainciburu/WAT3R/blob/main/image/WAT3Rlogo.png" width="120">
 
-### Welcome to the WAT3R wiki!
+## Welcome to the WAT3R wiki!
 
 Go through a vignette to see how WAT3R runs, learn more about its output, find out how to run WAT3R on the Terra platform for cloud computing, and read frequently asked questions.
 
