@@ -2,7 +2,7 @@
 
 ### Welcome to the WAT3R wiki!
 
-Learn more about running the tool, its output, how to run WAT3R on the Terra platform for cloud computing, and frequently asked questions.
+Go through a vignette to see how WAT3R runs, learn more about its output, find out how to run WAT3R on the Terra platform for cloud computing, and read frequently asked questions.
 
 1. [Vignette](https://github.com/mainciburu/WAT3R/wiki/Vignette)
 2. Description of [options](https://github.com/mainciburu/WAT3R/wiki/Options)
