@@ -88,11 +88,6 @@ AAACCCAAGAAACCAT
 AAACCCAAGAAACCCA
 AAACCCAAGAAACCCG
 AAACCCAAGAAACCTG
-AAACCCAAGAAACGAA
-AAACCCAAGAAACGTC
-AAACCCAAGAAACTAC
-AAACCCAAGAAACTCA
-AAACCCAAGAAACTGC
 ```
 
 A **list of barcodes and annotations** comming from a paired single cell experiment can be provided too. It should be a .txt file, where the first column corresponds to barcodes, and the second one to annotations. 
@@ -112,7 +107,7 @@ CCGCAAGTCTGAGGTT Monocytes
 
 The pipeline is divided in two commands, `wat3r` and `downstream`. The first one performs the biggest part of the analysis, while the second polishes the results to generate the final version and overlaps them with optional paired single cell RNA data.
 
-The only requirements to run `wat3r`, as described above, are the two compressed fastq files. 
+The only requirements to run `wat3r`, as described above, are the two compressed fastq files. A minimal example of the `wat3r` instruction, using the test data included in the docker container, is as follows:
 
 ```
 wat3r -b /usr/local/testdata/BCseq_test.fastq.gz \
@@ -120,11 +115,40 @@ wat3r -b /usr/local/testdata/BCseq_test.fastq.gz \
       -d /workdir \
 ```
 
+By default, `wat3r` will consider barcode and UMI lengths to be 16 and 12 nucleotides, perform both barcode and UMI correction and use the list of 10x 3' v3 barcodes as the set of allowed barcodes. These and other parameters can be changed by the user. For a detailed description on the options included in `wat3r`, see the wiki page on [options](https://github.com/mainciburu/WAT3R/wiki/Options#wat3r).
+
+`wat3r` will create a set of directories where intermediate files as well as QC plots and tables are stored. 
+
++ **fastq_processed** contains intermediate text files created to reformat the original fastq files, including lists of corrected barcodes and UMI. 
+
++ **wat3r** contains files created during the different steps of the pipeline, such as reformated and filtered fastq files or log files. 
+
+	+ **wat3r/QC** contains two QC plots (see the [output plots](https://github.com/mainciburu/WAT3R/wiki/Output-plots#wat3r-plots) wiki page) and the corresponding files to generate them. 
+
+The output created by `wat3r` will be used by the second command, `downstream` to generate the final results. To run `downstream`, the user must indicate the path and name of 4 files that are part of the `wat3r` output and, by default, they are always created in the same directories and given the same name.
+
+1. *./wat3r/sample_igblast_db-pass.tsv* is the table of V(D)J alignments, that will be further filtered and finetuned by `downstream`.
+
+2. *./wat3r/QC/BC_UMI_cluster_metrics.txt* is a table of metrics for each of the BC-UMI clusters, that will be used by `downstream` to filter results based on the most abundant cluster proportion and log ratio.
+
+3. *./wat3r/wat3rMetrics.txt* is a small table with the number of reads passing the different `wat3r` filtering steps. `downstream` will perform two extra filters and plot the final percentage of reads passing filters.
+
+4. *./wat3r/stats.log* contains error rates for consensus building. This information is added to the final results and plotted in `downstream`.
+
+In addition, as explained in the [previous section](https://github.com/mainciburu/WAT3R/wiki/Vignette#optional-data), the user can add a list of annotations for `downstream` to overlap it with the results. 
+
+Taking this into account and following with the minimal example, the user can run `downstream` as shown below, using the test data annotations included in the docker container:
+
 ```
 downstream -u /workdir/wat3r/sample_igblast_db-pass.tsv \
 		   -c /workdir/wat3r/QC/BC_UMI_cluster_metrics.txt \
 		   -f /workdir/wat3r/wat3rMetrics.txt \
 		   -s /workdir/wat3r/stats.log \
-		   -n PB01 \
 		   -a /usr/local/testdata/PB01_clusters.txt
 ```
+
+Again, `downstream` accepts extra options that are described [here](https://github.com/mainciburu/WAT3R/wiki/Options#downstream). 
+
+`downstream` will create the directory also called **downstream**, where extra intermediary files, results and plots are stored. You can find a detailed descritpion of the two final result tables in the [output tables](https://github.com/mainciburu/WAT3R/wiki/Output-Tables) wiki page and a description of the graphs in the [output plots](https://github.com/mainciburu/WAT3R/wiki/Output-plots) wiki page. 
+
+
