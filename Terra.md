@@ -20,5 +20,8 @@ From Terra's WORKFLOWS tab, you can "Find a Workflow". WAT3R is available in the
 
 Details about the wdl workflow language are found [here](https://github.com/openwdl/wdl) and the WAT3R wdl script is [here](https://github.com/mainciburu/WAT3R/blob/badd8f63bb2d4c3b3cef48f85b488b947835bd07/terra_workflow/wat3r.wdl).
 
+# TEST IMAGE
+![Terra_screenshot](https://user-images.githubusercontent.com/8812778/161841716-9f5a44c0-caff-49c3-b19b-7f24c824722a.png)
+
 Click "SAVE", then "RUN ANALYSIS". Output from the WAT3R commands `wat3r` and `downstream` will be written to the workspace-associated Google Bucket.
 
