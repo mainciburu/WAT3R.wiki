@@ -1,4 +1,4 @@
-<img align="right" src="https://github.com/mainciburu/WAT3R/blob/main/image/WAT3Rlogo.png" width="120">
+<img align="right" src="https://github.com/mainciburu/WAT3R/blob/main/logo/WAT3Rlogo.png" width="120">
 
 ## Welcome to the WAT3R wiki!
 
