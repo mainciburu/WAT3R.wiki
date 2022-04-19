@@ -78,7 +78,7 @@ The *mysample_barcode_results.csv* table contains the following columns.
 | BC | Cell barcode |
 | TCR_Recovery | TCR gene(s) recovered for a barcode: TRA only / TRB only / TRA and TRB |
 | TRB_CDR3 | TRB CDR3 AA sequence |
-| TRB_CDR3nuc | TRB CRD3 nucleotides sequence |
+| TRB_CDR3nuc | TRB CRD3 nucleotide sequence |
 | TRB_CDR3_UMIcount | Number of different UMI sequences corresponding to the same barcode and TRB CDR3 sequence |
 | TRB_CDR3_error | Mean consensus building error corresponding to a barcode and TRB CDR3 sequence, weighted by consensus counts |
 | TRB_nReads | Number of reads corresponding to the TRB call |
@@ -86,7 +86,7 @@ The *mysample_barcode_results.csv* table contains the following columns.
 | TRBD | TRB D allele assignment(s). If ties, multiple calls are separated by "," |
 | TRBJ | TRB J allele assignment(s). If ties, multiple calls are separated by "," |
 | TRA_CDR3 | TRA CDR3 AA sequence |
-| TRA_CDR3nuc | TRA CRD3 nucleotides sequence |
+| TRA_CDR3nuc | TRA CRD3 nucleotide sequence |
 | TRA_CDR3_UMIcount | Number of different UMI sequences corresponding to the same barcode and TRA CDR3 sequence |
 | TRA_CDR3_error | Mean consensus building error corresponding to a barcode and TRA CDR3 sequence, weighted by consensus counts |
 | TRA_nReads | Number of reads corresponding to the TRA call |
