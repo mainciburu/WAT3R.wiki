@@ -9,4 +9,4 @@ Go through a vignette to see how WAT3R runs, learn more about its options and ou
 3. Description of [output tables](https://github.com/mainciburu/WAT3R/wiki/Output-Tables)
 4. Description of [output plots](https://github.com/mainciburu/WAT3R/wiki/Output-plots)
 5. How to use WAT3R on [Terra](https://github.com/mainciburu/WAT3R/wiki/Terra)
-6. [FAQ](https://github.com/mainciburu/WAT3R/wiki/FAQ)
+6. Frequently asked questions ([FAQ](https://github.com/mainciburu/WAT3R/wiki/FAQ))
