@@ -16,7 +16,7 @@ The *mysample_barcode_UMI_results.csv* table contains the following columns.
 | sequence_id | BC + UMI + cluster to which the consensus and alignment correspond |
 | sequence | TCR 150nt consensus sequence |
 | rev_comp | Reverse complementary (True or False) |
-| productive | A rearranged IG or TR (genomic or cDNA) whose coding region has an open reading frame, with no stop codon and no defect described in the initiation codon, splicing sites and/or regulatory elements, and with an in-frame JUNCTION (True or False) |
+| productive | A rearranged IG or TR (genomic or cDNA) whose coding region has an open reading frame, with no stop codon and no defect described in the initiation codon, splicing sites and/or regulatory elements, and with an in-frame junction (True or False) |
 | v_call | V allele assignment(s). If ties, multiple calls are separated by "," |
 | d_call | D allele assignment(s). If ties, multiple calls are separated by "," |
 | j_call | J allele assignment(s). If ties, multiple calls are separated by "," |
