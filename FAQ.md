@@ -6,7 +6,7 @@ It is possible that a minority of the TCR alignments result in non-productive TC
 
 By default, we do not perform any specific filtering for non-productive TCRs, considering that these TCRs make up a small minority of the results. In addition, we have found it is more common to see non-productive rearrangements in alpha chains, but we often observe that these are clonal, so they may be the result of dual alpha-chain-expressing clonotypes rather than poor quality sequencing data.
 
-In any case, the results table (*barcode_UMI_results.csv*) includes a column named *productive* (see [output tables](https://github.com/mainciburu/WAT3R/wiki/Output-Tables) wiki), by which the user can filter non-productive TCRs.
+In any case, the results table (*barcode_UMI_results.csv*) includes a column named *productive* (see [output table](https://github.com/mainciburu/WAT3R/wiki/Output-Tables) wiki), by which the user can filter non-productive TCRs.
 
 
 ### What happens when there are multiple TCR pairings in a cell?
@@ -15,7 +15,7 @@ Some T cells can have dual TCRs, i.e., they express two rearranged TCR alleles f
 
 In WAT3R, we consider the possibility of dual TCR α-chains expression. For this reason, we include the two most common TRA alleles per cell barcode in the final results table (*barcode_results.csv*), ranking them by UMI counts and read counts. However, we only report the single most common allele for TRB, as we consider dual TCR &beta;-chains to be a more infrequent event. 
 
-If the user is interested in exploring dual TCR expression in both the alpha and beta chains, it is possible to do so using the *barcode_UMI_results.csv* table. This results table contains the TCR alignments at the transcript level. That is, it registers every TRA and TRB alignment for a cell, even if there are multiple (see [output tables](https://github.com/mainciburu/WAT3R/wiki/Output-Tables) description). By default, we select the most common TRB alignment and the two most common TRA alignments to create *barcode_results.csv*.
+If the user is interested in exploring dual TCR expression in both the alpha and beta chains, it is possible to do so using the *barcode_UMI_results.csv* table. This results table contains the TCR alignments at the transcript level. That is, it registers every TRA and TRB alignment for a cell, even if there are multiple (see [output table](https://github.com/mainciburu/WAT3R/wiki/Output-Tables) description). By default, we select the most common TRB alignment and the two most common TRA alignments to create *barcode_results.csv*.
 
 For more information on dual TCRs, see the following review by [Schuldt *et al.*](https://www.jimmunol.org/content/202/3/637)
 
