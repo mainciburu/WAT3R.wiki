@@ -90,7 +90,7 @@ AAACCCAAGAAACCCG
 AAACCCAAGAAACCTG
 ```
 
-For the downstream `-a` argument, a **list of barcodes and annotations** comming from a paired single cell experiment can be provided too. It should be a .txt file, where the first column corresponds to barcodes, and the second one to annotations. 
+For the downstream `-a` argument, a **list of barcodes and annotations** coming from a paired single cell experiment can be provided too. It should be a .txt file, where the first column corresponds to barcodes, and the second one to annotations. 
 
 See the following lines for an example of the correct formatting:
 
