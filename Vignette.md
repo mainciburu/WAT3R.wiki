@@ -78,7 +78,7 @@ NTGCTCTTACAGTTACTGTGGTTCCGGCTCCAAAGCTGAGCTTGTAGTCCCCATCTCTCACAGCACAGAGGTAAGAGGCA
 
 In addition to the fastq files, there are extra files that the user can optionally provide for specific steps of the pipeline. 
 
-A **list of barcodes** different to the one included in the docker container and used by default (10x 3' v3 list), can be added. The file must be formated as .txt.gz, each row must be a barcode and it must not have row nor column names. 
+For the wat3r `-l` argument, a **list of barcodes** different to the one included in the docker container and used by default (10x 3' v3 list), can be added. The file must be formated as .txt.gz, each row must be a barcode and it must not have row nor column names.
 
 An example of the correct formatting is as follows:
 
@@ -90,7 +90,7 @@ AAACCCAAGAAACCCG
 AAACCCAAGAAACCTG
 ```
 
-A **list of barcodes and annotations** comming from a paired single cell experiment can be provided too. It should be a .txt file, where the first column corresponds to barcodes, and the second one to annotations. 
+For the downstream `-a` argument, a **list of barcodes and annotations** comming from a paired single cell experiment can be provided too. It should be a .txt file, where the first column corresponds to barcodes, and the second one to annotations. 
 
 See the following lines for an example of the correct formatting:
 
